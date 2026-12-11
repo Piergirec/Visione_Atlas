@@ -42,7 +42,7 @@ function nodeMatchesFilters(node) {
 }
 
 // Initialize the graph
-const DATA_VERSION = 'v8';
+const DATA_VERSION = 'v9';
 fetch(`graph_data.json?v=${DATA_VERSION}`).then(res => res.json()).then(data => {
     // --- Pre-process links for curvature (handle double connections) ---
     const linkMap = {};
