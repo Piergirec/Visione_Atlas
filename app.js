@@ -42,7 +42,8 @@ function nodeMatchesFilters(node) {
 }
 
 // Initialize the graph
-fetch('graph_data.json').then(res => res.json()).then(data => {
+const DATA_VERSION = 'v8';
+fetch(`graph_data.json?v=${DATA_VERSION}`).then(res => res.json()).then(data => {
     // --- Pre-process links for curvature (handle double connections) ---
     const linkMap = {};
     data.links.forEach(link => {
@@ -140,7 +141,8 @@ fetch('graph_data.json').then(res => res.json()).then(data => {
         ctx.fill();
 
         // 2. Draw Image inside (or fallback to color if no image)
-        const imgSrc = node.thumb || node.img; // Usa la miniatura se esiste
+        const baseImgSrc = node.thumb || node.img; // Usa la miniatura se esiste
+        const imgSrc = baseImgSrc ? `${baseImgSrc}?v=${DATA_VERSION}` : '';
         if (imgSrc) {
             let img = imageCache.get(imgSrc);
             if (!img) {
@@ -345,7 +347,7 @@ const sidePanel = document.getElementById('side-panel');
 const closeBtn = document.getElementById('close-btn');
 
 function openPanel(node) {
-    document.getElementById('panel-img').src = node.img || '';
+    document.getElementById('panel-img').src = node.img ? `${node.img}?v=${DATA_VERSION}` : '';
     
     const trackEl = document.getElementById('panel-track');
     trackEl.textContent = node.track || 'No Track';
